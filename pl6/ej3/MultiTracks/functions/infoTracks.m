@@ -40,9 +40,9 @@
 
             lastVisibleCount = sum(cat(1,trackssum(ID).detections(end-invisibleForTooLong+1:end).visibility));
             
-                if  lastVisibleCount > 0
+                % Solo recortamos la racha final de fotogramas sin medida, conservando el recuento visible.
+                if lastVisibleCount == 0
                     ages(i) = ages(i) - invisibleForTooLong;
-                    totalVisibleCounts(i) = totalVisibleCounts(i) - invisibleForTooLong;
                     visibility(i) =  totalVisibleCounts(i)./ages(i);  
                 end 
             end
